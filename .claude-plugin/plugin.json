@@ -1,0 +1,9 @@
+{
+  "name": "ai-video-playbook",
+  "version": "0.1.0",
+  "description": "Field-tested rules for making AI videos (Higgsfield, Seedance, MAGI, ElevenLabs, Blender, editing) as Claude Code skills.",
+  "author": {
+    "name": "carlosmatac"
+  },
+  "repository": "https://github.com/carlosmatac/ai-video-playbook"
+}
