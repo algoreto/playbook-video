@@ -1,6 +1,6 @@
 ---
 name: video-prompting
-description: Write prompts for AI video shots (Seedance, MAGI) that the model actually obeys — references only, no video references, hard rules up front, fixed positions, dialogue that fits the time, mouths, screens and lasers, and the scale/place/life blocks that integrate a mascot into a real location. Use when writing or fixing the prompt of any video generation.
+description: Write prompts for AI video shots (Happy Wan, Seedance, MAGI) that the model actually obeys — references only, no video references, hard rules up front, fixed positions, dialogue that fits the time, mouths, screens and lasers, and the scale/place/life blocks that integrate a mascot into a real location. Use when writing or fixing the prompt of any video generation.
 ---
 
 # Video prompting
@@ -13,6 +13,8 @@ description: Write prompts for AI video shots (Seedance, MAGI) that the model ac
 - Exception: a Blender blocking as video reference for **non-human motion** (a flying mascot, complex camera). See `blender-blocking`. Never for people.
 - **If a shot already worked, start from THAT prompt and change only what's needed.** Rewriting it from scratch loses what made it work.
   _Why:_ a rewritten corridor shot stood still for 4.5 s, skipped the corridor and turned a tablet into a flashlight.
+- **Few references: 2–4 images plus the blocking.** Never pass two versions of the same character (with and without a hat): describe the difference in words.
+  _Why:_ with five images, two of them of the same mascot, it came out deformed.
 - Keep prompts short and visual. **No lens specs** ("spherical 32mm") — they don't help and clutter.
 
 ## Make the model obey: rules first
@@ -37,7 +39,17 @@ description: Write prompts for AI video shots (Seedance, MAGI) that the model ac
 - Assign **each voice reference to its character in every line**. See `voices-and-sound`.
 - State heights when two people share the frame.
 
-## Integrating a mascot / small character (MAGI works best)
+## A mascot in motion (Happy Wan + Blender blocking)
+
+- **Say what the blocking is for**: "grey blocking for camera positions, timing and flight path only. Everything grey is only a volume: render it as the real racks and boxes of <<<image_1>>>. Ignore its colours, materials and simple shapes."
+- **Add a PROPORTIONS OF THE CHARACTER block** with measurable ratios: "each eye is one sixth of the body height and keeps that size all the time; the brim is as wide as the body, never wider".
+- **Surprise goes in the hop and the arms, not in the eyes.**
+  _Why:_ asking for wider eyes made them huge for the rest of the shot.
+- **Add THE ONE RULE OF THE PLACE**: one single, continuous place that never changes while the camera moves.
+  _Why:_ a wall with a door turned into shelves halfway through a chase.
+- **If the logo is only on the front, write it**: "the back of the hat is plain, no logo". A multi-view sheet alone didn't always prevent it.
+
+## Integrating a mascot / small character in a still place (MAGI works best)
 
 Write one block per topic:
 

@@ -1,6 +1,6 @@
 ---
 name: blender-blocking
-description: When and how to block a shot in Blender before sending it to an AI video model — use it for camera moves and flying/non-human motion, never for people (they come out robotic); simple proxies, continuous motion, exact durations, no renders without the director's OK. Use before building any Blender scene meant as a video reference.
+description: When and how to block a shot in Blender before sending it to an AI video model — use it for camera moves and flying/non-human motion, never for people (they come out robotic); plain grey, exact character proportions, continuous motion, exact durations, no renders without the director's OK. Use before building any Blender scene meant as a video reference.
 ---
 
 # Blender blocking
@@ -15,7 +15,12 @@ description: When and how to block a shot in Blender before sending it to an AI 
 
 ## How to build it
 
-- **Proxies must be simple**: the mascot is a ball, a tablet is a flat box with a flat colour. Don't model the real shape — the video model copies shapes.
+- **Plain surfaces, exact proportions.** Everything flat grey with no textures; colour only on the character and the two or three objects that must be told apart. But the character needs its **real proportions**: hat, eyes and arms measured from the reference image.
+  _Why:_ replaces "the mascot is a ball". The video model copies the proportions of the blocking even when the reference image is perfect: an oversized hat and big eyes in Blender came out oversized in the video (Happy Wan, Dec 2026). Without arms in the blocking it invents long ones.
+- **Measure the character once, in body radii, and reuse a script that builds it.** Compare a render with the reference image side by side before animating.
+- **Hide recognisable props** (forklifts, extinguishers, signs) and don't use loud placeholder colours: a prop from Blender appeared as it was, and a violet tablet tinted the real one.
+- **The camera must not pass through objects.**
+  _Why:_ crossing a stack of boxes gave three black frames that the model copied as a flicker.
 - **Blocking duration = shot duration**, exactly.
 - **Motion continuous**: no sudden stops around cuts; ease in/out.
 - **The camera moves** (dolly, push-in, arc, snap zoom). Static cameras look flat.
